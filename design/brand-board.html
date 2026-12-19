@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lockt brand board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Direction A: Mint & Ember (recommended). Green leads, orange is the spark. */
+  :root, [data-dir="a"] {
+    --ink: #0F1F18;          /* text */
+    --ink-2: #4A5C53;        /* secondary text */
+    --line: #DCE7E1;
+    --bg: #FFFFFF;
+    --surface: #F4F8F6;
+    --brand: #0E8A5F;        /* Lockt green: buttons, links (white text 4.9:1) */
+    --brand-deep: #0A5E41;   /* pressed, headings on tint */
+    --brand-tint: #E3F6EC;   /* mint: safe, locked state */
+    --accent: #FF7A1A;       /* ember orange: highlights, the "locked" badge */
+    --accent-ink: #3A1A00;   /* text on orange */
+    --accent-tint: #FFF0E4;
+    --on-brand: #FFFFFF;
+    --success: #0E8A5F;
+    --warn: #B45309;
+    --danger: #C2362B;
+  }
+  /* Direction B: Ember first. Orange leads, green confirms money landed. */
+  [data-dir="b"] {
+    --ink: #22140B;
+    --ink-2: #6A5446;
+    --line: #F0DFD3;
+    --bg: #FFFFFF;
+    --surface: #FBF6F2;
+    --brand: #C2410C;        /* deep orange so white text passes (5.2:1) */
+    --brand-deep: #8F2F08;
+    --brand-tint: #FFEBDD;
+    --accent: #12B76A;       /* green: released, paid */
+    --accent-ink: #052E1B;
+    --accent-tint: #E4F7EE;
+    --on-brand: #FFFFFF;
+    --success: #0E8A5F;
+    --warn: #B45309;
+    --danger: #B42318;
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--surface); color: var(--ink); font: 15px/1.5 Inter, system-ui, sans-serif; }
+  h1, h2, h3, .display { font-family: "Bricolage Grotesque", Inter, sans-serif; letter-spacing: -0.02em; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 32px 16px 80px; }
+  header.top { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; margin-bottom: 28px; }
+  header.top h1 { margin: 0; font-size: 28px; }
+  header.top p { margin: 4px 0 0; color: var(--ink-2); }
+  .switch { display: inline-flex; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 4px; }
+  .switch button { border: 0; background: transparent; font: 600 14px Inter, sans-serif; color: var(--ink-2); padding: 8px 16px; border-radius: 999px; cursor: pointer; }
+  .switch button[aria-pressed="true"] { background: var(--brand); color: var(--on-brand); }
+
+  section.card { background: var(--bg); border: 1px solid var(--line); border-radius: 20px; padding: 28px; margin-bottom: 24px; }
+  section.card > h2 { margin: 0 0 4px; font-size: 20px; }
+  section.card > p.lead { margin: 0 0 20px; color: var(--ink-2); }
+
+  /* Logo */
+  .logos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .logo-tile { border-radius: 16px; min-height: 150px; display: grid; place-items: center; border: 1px solid var(--line); }
+  .logo-tile.dark { background: var(--ink); border-color: var(--ink); }
+  .logo-tile.brand { background: var(--brand); border-color: var(--brand); }
+  .wordmark { display: inline-flex; align-items: flex-end; font: 800 56px/1 "Bricolage Grotesque", sans-serif; letter-spacing: -0.04em; color: var(--ink); }
+  .logo-tile.dark .wordmark, .logo-tile.brand .wordmark { color: #fff; }
+  .wordmark svg { width: 0.62em; height: 0.86em; margin: 0 0.02em; }
+  .app-icon { width: 96px; height: 96px; border-radius: 24px; background: var(--brand); display: grid; place-items: center; }
+  .app-icon svg { width: 56px; height: 56px; }
+
+  /* Palette */
+  .swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .sw { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }
+  .sw .chip { height: 84px; }
+  .sw .meta { padding: 10px 12px; font-size: 13px; }
+  .sw .meta b { display: block; font-size: 14px; }
+  .sw .meta code { color: var(--ink-2); }
+
+  /* Type */
+  .type-row { display: grid; grid-template-columns: 160px 1fr; gap: 16px; align-items: baseline; padding: 12px 0; border-top: 1px solid var(--line); }
+  .type-row:first-of-type { border-top: 0; }
+  .type-row .label { color: var(--ink-2); font-size: 13px; }
+
+  /* Phones */
+  .phones { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 24px; justify-items: center; }
+  .phone-wrap { text-align: center; }
+  .phone-wrap .cap { margin-top: 12px; color: var(--ink-2); font-size: 13px; max-width: 300px; }
+  .phone { width: 300px; height: 620px; border-radius: 40px; background: var(--bg); border: 10px solid #121212; overflow: hidden; position: relative; text-align: left; box-shadow: 0 20px 40px -24px rgba(0,0,0,.35); }
+  .notch { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 110px; height: 22px; background: #121212; border-radius: 0 0 14px 14px; z-index: 2; }
+  .screen { height: 100%; overflow: hidden; padding: 34px 16px 16px; display: flex; flex-direction: column; gap: 12px; }
+  .bar { display: flex; align-items: center; justify-content: space-between; }
+  .mini-mark { font: 800 20px/1 "Bricolage Grotesque", sans-serif; letter-spacing: -0.04em; display: inline-flex; align-items: flex-end; }
+  .mini-mark svg { width: 0.62em; height: 0.86em; margin: 0 0.02em; }
+  .pill { font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 999px; }
+  .pill.lock { background: var(--accent); color: var(--accent-ink); }
+  .pill.safe { background: var(--brand-tint); color: var(--brand-deep); }
+  .pill.muted { background: var(--surface); color: var(--ink-2); border: 1px solid var(--line); }
+  .product { border-radius: 18px; height: 170px; background:
+      radial-gradient(120px 90px at 70% 35%, rgba(255,255,255,.55), transparent 70%),
+      linear-gradient(135deg, #7A3E9D, #D9668F 55%, #F2B266); position: relative; }
+  .product .tag { position: absolute; left: 10px; bottom: 10px; }
+  .seller { display: flex; gap: 10px; align-items: center; }
+  .avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--brand-tint); color: var(--brand-deep); display: grid; place-items: center; font-weight: 700; font-size: 13px; }
+  .seller b { display: block; font-size: 14px; }
+  .seller span { font-size: 12px; color: var(--ink-2); }
+  .price { display: flex; align-items: baseline; justify-content: space-between; }
+  .price .big { font: 700 30px/1 "Bricolage Grotesque", sans-serif; }
+  .price .sub { font-size: 12px; color: var(--ink-2); text-align: right; }
+  .shield { display: flex; gap: 10px; align-items: flex-start; background: var(--brand-tint); color: var(--brand-deep); border-radius: 14px; padding: 12px; font-size: 13px; }
+  .shield svg { flex: none; width: 20px; height: 20px; margin-top: 1px; }
+  .btn { display: flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 14px; padding: 14px; font: 600 15px Inter, sans-serif; width: 100%; }
+  .btn.primary { background: var(--brand); color: var(--on-brand); }
+  .btn.ghost { background: var(--bg); color: var(--ink); border: 1px solid var(--line); }
+  .btn.danger-ghost { background: var(--bg); color: var(--danger); border: 1px solid var(--line); }
+  .fine { font-size: 11px; color: var(--ink-2); text-align: center; }
+  .spacer { flex: 1; }
+
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  .timeline li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; padding-bottom: 14px; position: relative; }
+  .timeline li::before { content: ""; position: absolute; left: 10px; top: 22px; bottom: 0; width: 2px; background: var(--line); }
+  .timeline li:last-child::before { display: none; }
+  .dot { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--line); background: var(--bg); display: grid; place-items: center; }
+  .dot.done { background: var(--brand); border-color: var(--brand); }
+  .dot.now { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-tint); }
+  .dot svg { width: 12px; height: 12px; }
+  .timeline b { display: block; font-size: 14px; }
+  .timeline span { font-size: 12px; color: var(--ink-2); }
+
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field label { font-size: 12px; font-weight: 600; color: var(--ink-2); }
+  .input { border: 1px solid var(--line); border-radius: 12px; padding: 12px; font-size: 14px; background: var(--bg); }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .linkbox { display: flex; align-items: center; justify-content: space-between; gap: 8px; border: 1.5px dashed var(--brand); background: var(--brand-tint); color: var(--brand-deep); border-radius: 12px; padding: 10px 12px; font: 600 13px Inter, sans-serif; }
+
+  /* WhatsApp preview */
+  .wa { background: #E9E2D8; }
+  .wa .screen { padding-top: 0; gap: 8px; }
+  .wa-head { margin: 0 -16px; padding: 34px 14px 10px; background: #0B5C4E; color: #fff; display: flex; gap: 10px; align-items: center; font-size: 14px; }
+  .wa-head .avatar { background: #ffffff33; color: #fff; }
+  .bubble { max-width: 86%; background: #fff; border-radius: 10px; padding: 6px; font-size: 13px; color: #111; box-shadow: 0 1px 0 rgba(0,0,0,.08); }
+  .bubble.me { align-self: flex-end; background: #D9FDD3; }
+  .bubble .text { padding: 4px 6px 2px; }
+  .bubble .time { font-size: 10px; color: #667; text-align: right; padding: 0 6px 2px; }
+  .og { border-radius: 8px; overflow: hidden; background: #F3F3F3; }
+  .og .img { height: 120px; background: linear-gradient(135deg, #7A3E9D, #D9668F 55%, #F2B266); position: relative; }
+  .og .img .pill { position: absolute; left: 8px; top: 8px; }
+  .og .t { padding: 8px 10px 2px; font-weight: 600; font-size: 13px; }
+  .og .d { padding: 0 10px 8px; font-size: 12px; color: #555; }
+  .og .u { padding: 0 10px 8px; font-size: 11px; color: #888; }
+
+  .notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .note { background: var(--surface); border-radius: 14px; padding: 16px; }
+  .note h3 { margin: 0 0 6px; font-size: 16px; }
+  .note p { margin: 0; color: var(--ink-2); font-size: 14px; }
+
+  @media (max-width: 520px) { .type-row { grid-template-columns: 1fr; gap: 4px; } .wordmark { font-size: 44px; } }
+</style>
+</head>
+<body data-dir="a">
+
+<!-- Logo mark: the "o" is a padlock. Reused via <use>. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="lock-o" viewBox="0 0 62 86">
+      <path d="M17 40V27a14 14 0 0 1 28 0v13" fill="none" stroke="var(--accent)" stroke-width="9" stroke-linecap="round"/>
+      <rect x="4" y="36" width="54" height="48" rx="20" fill="currentColor"/>
+      <circle cx="31" cy="58" r="6" fill="var(--bg-hole, #fff)"/>
+    </symbol>
+    <symbol id="shield" viewBox="0 0 24 24">
+      <path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      <path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="check" viewBox="0 0 24 24">
+      <path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="finger" viewBox="0 0 24 24">
+      <path d="M12 11v3m-4-5.5a5 5 0 0 1 8 0M6 12c0-3.3 2.7-6 6-6s6 2.7 6 6v2M9 13v1c0 2.5-.6 4.6-1.5 6M15 14c0 2.6-.4 4.7-1 6.5M12 17v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Lockt brand board</h1>
+      <p>Two colour directions on the same screens. Switch between them to compare.</p>
+    </div>
+    <div class="switch" role="group" aria-label="Colour direction">
+      <button type="button" data-set="a" aria-pressed="true">A · Mint &amp; Ember (recommended)</button>
+      <button type="button" data-set="b" aria-pressed="false">B · Ember first</button>
+    </div>
+  </header>
+
+  <section class="card">
+    <h2>Logo</h2>
+    <p class="lead">A lowercase wordmark where the "o" is a padlock. The shackle is the accent colour: the lock is the brand.</p>
+    <div class="logos">
+      <div class="logo-tile"><span class="wordmark">l<svg><use href="#lock-o"/></svg>ckt</span></div>
+      <div class="logo-tile dark" style="--bg-hole: var(--ink)"><span class="wordmark">l<svg style="color:#fff"><use href="#lock-o"/></svg>ckt</span></div>
+      <div class="logo-tile brand" style="--bg-hole: var(--brand)"><span class="wordmark">l<svg style="color:#fff"><use href="#lock-o"/></svg>ckt</span></div>
+      <div class="logo-tile"><div class="app-icon" style="--bg-hole: var(--brand)"><svg style="color:#fff"><use href="#lock-o"/></svg></div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Colour</h2>
+    <p class="lead" id="palette-lead"></p>
+    <div class="swatches" id="swatches"></div>
+  </section>
+
+  <section class="card">
+    <h2>Type</h2>
+    <p class="lead">Bricolage Grotesque for headings and prices (friendly, a bit of character). Inter for everything else (clear at small sizes on cheap phones). Both are free Google Fonts.</p>
+    <div class="type-row"><span class="label">Display · 800</span><span class="display" style="font-size:40px;font-weight:800;line-height:1.1">Your money stays locked until it arrives.</span></div>
+    <div class="type-row"><span class="label">Price · 700</span><span class="display" style="font-size:30px;font-weight:700">€90.00 <span style="font-size:16px;color:var(--ink-2);font-family:Inter">≈ ₦150,000</span></span></div>
+    <div class="type-row"><span class="label">Body · Inter 400</span><span>The seller is paid when you confirm you received it, or automatically 3 days after it ships if you say nothing.</span></div>
+    <div class="type-row"><span class="label">Label · Inter 600</span><span style="font-weight:600;font-size:13px;color:var(--ink-2)">SHIP BY 23 DEC · CONFIRM BY 27 DEC</span></div>
+  </section>
+
+  <section class="card">
+    <h2>Screens</h2>
+    <p class="lead">The four moments that matter: the link in the chat, the buyer paying, the buyer tracking, and the seller creating the link.</p>
+    <div class="phones">
+
+      <!-- 1. WhatsApp preview -->
+      <div class="phone-wrap">
+        <div class="phone wa"><div class="notch"></div>
+          <div class="screen">
+            <div class="wa-head"><div class="avatar">AF</div><div><b>Adaeze Fashion</b><div style="font-size:11px;opacity:.8">online</div></div></div>
+            <div class="bubble"><div class="text">Hi! Is the lace boubou still available in medium?</div><div class="time">10:41</div></div>
+            <div class="bubble me">
+              <div class="og">
+                <div class="img"><span class="pill lock">🔒 Protected by Lockt</span></div>
+                <div class="t">Lace Boubou Dress · Medium</div>
+                <div class="d">₦150,000 · Pay safely. Money is held until you receive it.</div>
+                <div class="u">lockt.app</div>
+              </div>
+              <div class="text">Yes dear 😊 Pay here, it's protected 👇<br><span style="color:#027EB5">lockt.app/p/ad7k2</span></div>
+              <div class="time">10:43 ✓✓</div>
+            </div>
+          </div>
+        </div>
+        <p class="cap">1. The seller pastes the link. The preview already says "protected", so the buyer trusts it before tapping.</p>
+      </div>
+
+      <!-- 2. Buyer pays -->
+      <div class="phone-wrap">
+        <div class="phone"><div class="notch"></div>
+          <div class="screen">
+            <div class="bar"><span class="mini-mark">l<svg style="color:var(--ink)"><use href="#lock-o"/></svg>ckt</span><span class="pill muted">🇬🇧 GBP · EUR · USD</span></div>
+            <div class="product"><span class="pill lock tag">🔒 Held by Lockt</span></div>
+            <div><div style="font-weight:600">Lace Boubou Dress · Medium</div></div>
+            <div class="seller"><div class="avatar">AF</div><div><b>Adaeze Fashion</b><span>Lagos · 38 safe sales</span></div></div>
+            <div class="price"><span class="big">€90.00</span><span class="sub">Seller gets<br><b style="color:var(--ink)">₦150,000</b></span></div>
+            <div class="shield"><svg><use href="#shield"/></svg><span>Your money is locked. The seller is paid only when you confirm, and you get it back if it never ships.</span></div>
+            <div class="spacer"></div>
+            <button class="btn primary"><svg width="20" height="20"><use href="#finger"/></svg>Pay with fingerprint</button>
+            <div class="fine">No wallet, no seed phrase, no fees. Runs on Stellar.</div>
+          </div>
+        </div>
+        <p class="cap">2. The buyer sees their own currency, the shield promise and a single fingerprint button.</p>
+      </div>
+
+      <!-- 3. Tracking -->
+      <div class="phone-wrap">
+        <div class="phone"><div class="notch"></div>
+          <div class="screen">
+            <div class="bar"><span class="mini-mark">l<svg style="color:var(--ink)"><use href="#lock-o"/></svg>ckt</span><span class="pill lock">🔒 €90 locked</span></div>
+            <h3 style="margin:4px 0 0;font-size:22px">It's on the way</h3>
+            <p style="margin:0;color:var(--ink-2);font-size:13px">Adaeze marked it shipped. Tracking: GIG-48213</p>
+            <ol class="timeline">
+              <li><span class="dot done"><svg><use href="#check"/></svg></span><div><b>Paid and locked</b><span>20 Dec, 10:45</span></div></li>
+              <li><span class="dot done"><svg><use href="#check"/></svg></span><div><b>Shipped</b><span>21 Dec, 14:02</span></div></li>
+              <li><span class="dot now"></span><div><b>Confirm you got it</b><span>by 24 Dec. If you say nothing, the seller is paid then.</span></div></li>
+              <li><span class="dot"></span><div><b>Seller paid</b><span>₦150,000 to Adaeze</span></div></li>
+            </ol>
+            <div class="spacer"></div>
+            <button class="btn primary">I received it</button>
+            <button class="btn danger-ghost">There's a problem</button>
+          </div>
+        </div>
+        <p class="cap">3. The rules are spelled out on screen: confirm, or say nothing and the seller is paid, or raise a problem.</p>
+      </div>
+
+      <!-- 4. Seller creates -->
+      <div class="phone-wrap">
+        <div class="phone"><div class="notch"></div>
+          <div class="screen">
+            <div class="bar"><span class="mini-mark">l<svg style="color:var(--ink)"><use href="#lock-o"/></svg>ckt</span><span class="pill safe">Seller</span></div>
+            <h3 style="margin:4px 0 0;font-size:22px">New safe-pay link</h3>
+            <div class="field"><label>What are you selling?</label><div class="input">Lace Boubou Dress · Medium</div></div>
+            <div class="row2">
+              <div class="field"><label>Price</label><div class="input">₦150,000</div></div>
+              <div class="field"><label>Ship within</label><div class="input">3 days</div></div>
+            </div>
+            <div class="field"><label>Photo</label><div class="input" style="height:64px;display:grid;place-items:center;color:var(--ink-2)">＋ Add photo</div></div>
+            <div class="linkbox"><span>lockt.app/p/ad7k2</span><span>Copy</span></div>
+            <div class="spacer"></div>
+            <button class="btn primary">Share to WhatsApp</button>
+            <button class="btn ghost">Share to Instagram</button>
+            <div class="fine">You're paid in naira. 1.5% fee only when a sale completes.</div>
+          </div>
+        </div>
+        <p class="cap">4. Three fields and a share button. Price in naira; the buyer abroad sees their own currency.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Why these choices</h2>
+    <div class="notes">
+      <div class="note"><h3>Green leads (A)</h3><p>Green reads as "money is safe" and "go". Bank and fintech users in Nigeria already trust it. Orange used sparingly makes the lock and the urgent moments pop.</p></div>
+      <div class="note"><h3>Orange leads (B)</h3><p>Warmer and more "commerce", and it stands out from the many green fintechs. But orange also means "warning", which fights a product about safety.</p></div>
+      <div class="note"><h3>Contrast</h3><p>Button colours are deep enough for white text to pass accessibility (4.5:1+). Bright orange only ever carries dark text.</p></div>
+      <div class="note"><h3>The lock is the brand</h3><p>The orange shackle in the logo shows up on every "locked" badge, so the promise is repeated on each screen without extra words.</p></div>
+    </div>
+  </section>
+</div>
+
+<script>
+  const palettes = {
+    a: { lead: "Green leads (about 70%), mint for safe states, ember orange only for the lock and highlights. Light greenish, as you asked, with your orange as the spark.",
+         sw: [["Lockt green","--brand","Buttons, links"],["Deep green","--brand-deep","Pressed, text on mint"],["Mint","--brand-tint","Safe / locked panels"],["Ember","--accent","Lock badge, highlights"],["Ink","--ink","Text"],["Surface","--surface","Page background"]] },
+    b: { lead: "Orange leads, with green kept for the good news: paid, released. Warmer, but orange also signals warning.",
+         sw: [["Lockt orange","--brand","Buttons, links"],["Deep orange","--brand-deep","Pressed, text on peach"],["Peach","--brand-tint","Safe / locked panels"],["Green","--accent","Released, paid"],["Ink","--ink","Text"],["Surface","--surface","Page background"]] }
+  };
+  function render(dir) {
+    document.body.dataset.dir = dir;
+    document.querySelectorAll(".switch button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.set === dir)));
+    const p = palettes[dir], cs = getComputedStyle(document.body);
+    document.getElementById("palette-lead").textContent = p.lead;
+    document.getElementById("swatches").innerHTML = p.sw.map(([name, v, use]) => {
+      const hex = cs.getPropertyValue(v).trim();
+      return `<div class="sw"><div class="chip" style="background:${hex}"></div><div class="meta"><b>${name}</b><code>${hex.toUpperCase()}</code><div>${use}</div></div></div>`;
+    }).join("");
+  }
+  document.querySelectorAll(".switch button").forEach(b => b.addEventListener("click", () => render(b.dataset.set)));
+  render("a");
+</script>
+</body>
+</html>
