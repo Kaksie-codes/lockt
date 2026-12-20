@@ -2,6 +2,7 @@
   "network": "testnet",
   "deployed_at": "2026-12-20T04:48:07Z",
   "escrow": "CA5BM4ISFW6NEKBHVLLHJCTMQPEV6VQNY3AW6IJJ6PEGG42GBEP4TYUF",
+  "passkey_account_wasm": "0a3231d23c61a39feaee14f3e38dcda3e752c84e4c73a535cb8fac49ebf59b77",
   "fee_bps": 100,
   "accounts": {
     "admin_and_fee_to": "GBJA2IP3WIYGPF4CGV3U47PDTSFYR4CEP4RPIEOP7LCC6XVCRUIUD5KE",
@@ -14,7 +15,7 @@
     "USDC": { "classic": "USDC:GDEBDAXU4OBGZ2S5N4ARD7QVF6DE7DUMCTMLAOBCPBNGDTEVC6YMD7U2", "sac": "CCZAZQLUN6FDWP75YWXIJRHXT3WF2SM5A3Y5UFSTJYOCL5Y5YVMHZPZW", "note": "Lockt test asset, not Circle USDC" },
     "NGN":  { "classic": "NGN:GDEBDAXU4OBGZ2S5N4ARD7QVF6DE7DUMCTMLAOBCPBNGDTEVC6YMD7U2",  "sac": "CBUJJ4MNJ7GV7F3M3XJKG5G5INWIMG6ZJVZFUXJTRWMEXIRS3KWJ72ER",  "note": "Lockt test asset, not a real naira token" }
   },
-  "txs": { "deploy": "3a14060938d2336f28b6308dfa5edff2d9db8d31bfc3f515aa9399028da980dd", "allow_usdc": "c2e1ed4f266664d9c3916f63cb32373536728a0445479d4e66d50f24f5cfa877", "allow_ngn": "59c600917ee038f0cb03d84832ef1d4499a332ab9f24ddf796642831649a1d4c" },
+  "txs": { "upload_passkey_account": "4f479ea7e344e02171ad2aee999f5e818bf6db8d67004f08c85f04286f0960aa", "deploy": "3a14060938d2336f28b6308dfa5edff2d9db8d31bfc3f515aa9399028da980dd", "allow_usdc": "c2e1ed4f266664d9c3916f63cb32373536728a0445479d4e66d50f24f5cfa877", "allow_ngn": "59c600917ee038f0cb03d84832ef1d4499a332ab9f24ddf796642831649a1d4c" },
   "smoke": {
     "amount_stroops": 250000000,
     "confirmed_sale": { "link_id": 0, "create": "8be1540a991b984f8ab6c189bf77f51a1e563a1e572d2ef2a0a28cbf05ba3361", "pay": "333843648489bcabcb1485d0bed4d90cfd1675dd58c4ab03894601ec9d2c5bd4", "mark_shipped": "bcba528adaf5f0969dd0aec880eb59fa7ab66d373624fed96ea5f9d33f23cc74", "confirm": "e37ab4e120d461790ef2d4fd42db8d246586bb8c83d81407954d9adf033e00f5" },

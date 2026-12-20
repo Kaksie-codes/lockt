@@ -1057,6 +1057,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "lockt-passkey-account"
+version = "0.1.0"
+dependencies = [
+ "p256",
+ "sha2",
+ "soroban-sdk",
+]
+
+[[package]]
 name = "log"
 version = "0.4.35"
 source = "registry+https://github.com/rust-lang/crates.io-index"

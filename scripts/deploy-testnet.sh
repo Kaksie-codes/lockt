@@ -9,7 +9,8 @@
 #   2. Issues two test assets, USDC and NGN, from a Lockt-owned issuer account and
 #      wraps each in its Stellar Asset Contract (SAC). These are NOT Circle's USDC
 #      or a real naira token: they exist so anyone can mint demo funds.
-#   3. Builds and deploys the escrow contract, then allows both assets.
+#   3. Builds both contracts, deploys the escrow, allows both assets, and uploads
+#      the passkey account code (the app deploys one account per user from it).
 #   4. Smoke test: one sale settled by the buyer confirming, one settled by the
 #      confirm window running out (release_after_timeout).
 #   5. Writes every contract id and transaction hash to deployments/testnet.json.
@@ -97,7 +98,7 @@ done
 
 # ---------------------------------------------------------------- escrow
 log "Build + deploy escrow"
-(cd "$ROOT" && stellar contract build --package lockt-escrow >/dev/null)
+(cd "$ROOT" && stellar contract build >/dev/null)
 run contract deploy --network "$NET" --source "$ADMIN" --wasm "$WASM" --alias lockt-escrow \
   -- --admin "$(addr $ADMIN)" --arbiter "$(addr $ARBITER)" --fee_to "$(addr $ADMIN)" --fee_bps "$FEE_BPS" \
   >"$ROOT/.deploy-id"
@@ -105,6 +106,14 @@ ESCROW="$(tr -d '[:space:]' <"$ROOT/.deploy-id")"
 rm -f "$ROOT/.deploy-id"
 DEPLOY_TX="$LAST_TX"
 echo "  escrow  $ESCROW" >&2
+
+# Passkey accounts: upload the code once; the app deploys one instance per user.
+run contract upload --network "$NET" --source "$ADMIN" \
+  --wasm "$ROOT/target/wasm32v1-none/release/lockt_passkey_account.wasm" >"$ROOT/.wasm-hash"
+PASSKEY_WASM="$(tr -d '[:space:]' <"$ROOT/.wasm-hash")"
+rm -f "$ROOT/.wasm-hash"
+PASSKEY_UPLOAD_TX="$LAST_TX"
+echo "  passkey account wasm  $PASSKEY_WASM" >&2
 
 invoke "$ADMIN" set_asset --asset "${SAC[USDC]}" --allowed true >/dev/null
 ALLOW_USDC_TX="$LAST_TX"
@@ -160,6 +169,7 @@ cat >"$OUT" <<JSON
   "network": "$NET",
   "deployed_at": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
   "escrow": "$ESCROW",
+  "passkey_account_wasm": "$PASSKEY_WASM",
   "fee_bps": $FEE_BPS,
   "accounts": {
     "admin_and_fee_to": "$(addr $ADMIN)",
@@ -172,7 +182,7 @@ cat >"$OUT" <<JSON
     "USDC": { "classic": "USDC:$ISSUER_G", "sac": "${SAC[USDC]}", "note": "Lockt test asset, not Circle USDC" },
     "NGN":  { "classic": "NGN:$ISSUER_G",  "sac": "${SAC[NGN]}",  "note": "Lockt test asset, not a real naira token" }
   },
-  "txs": { "deploy": "$DEPLOY_TX", "allow_usdc": "$ALLOW_USDC_TX", "allow_ngn": "$ALLOW_NGN_TX" },
+  "txs": { "deploy": "$DEPLOY_TX", "upload_passkey_account": "$PASSKEY_UPLOAD_TX", "allow_usdc": "$ALLOW_USDC_TX", "allow_ngn": "$ALLOW_NGN_TX" },
   "smoke": $SMOKE_JSON
 }
 JSON
